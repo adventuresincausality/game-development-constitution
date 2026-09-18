@@ -173,7 +173,7 @@ principles.sort((a, b) => {
   return domainDelta || a.id.localeCompare(b.id);
 });
 
-if (principles.length !== 143) throw new Error(`Expected 143 public principles, found ${principles.length}`);
+if (principles.length !== 146) throw new Error(`Expected 146 public principles, found ${principles.length}`);
 
 const ids = new Set(principles.map((principle) => principle.id));
 for (const principle of principles) {
@@ -235,7 +235,7 @@ const countsByDomain = Object.fromEntries(
 const manifest = {
   name: "The Game Development Constitution",
   edition: "Public universal principles and Unreal Engine skill library",
-  version: "1.1.0",
+  version: "1.2.0",
   schemaVersion: "1.0",
   generatedAt: new Date().toISOString(),
   license: "CC-BY-4.0",
@@ -256,6 +256,8 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL
   ?? "https://adventuresincausality.com").replace(/\/$/, "");
 const sitemapRoutes = [
   "", "/explore/", "/about/", "/for-ai/", "/sources/", "/unreal/", "/unreal/legal/",
+  "/guide/", "/guide/prototype/", "/guide/scope/", "/guide/playtest/", "/guide/level-blockout/", "/topics/", "/downloads/",
+  ...domainOrder.map(domain => `/topics/${domain.toLowerCase()}/`),
   ...principles.map((principle) => `/principles/${principle.id}/`),
   ...unrealSkills.flatMap((skill) => [
     `/unreal/${skill.slug}/`,
@@ -290,6 +292,23 @@ await new Promise((resolve, reject) => {
   archive.file(path.join(root, "UNREAL-ENGINE-NOTICE.md"), { name: "UNREAL-ENGINE-NOTICE.md" });
   archive.file(path.join(root, "LICENSE"), { name: "LICENSE" });
   archive.directory(skillsDir, "skills");
+  archive.finalize();
+});
+
+await new Promise((resolve, reject) => {
+  const output = fs.createWriteStream(path.join(publicDownloadsDir, "game-development-principles.zip"));
+  const archive = new ZipArchive({ zlib: { level: 9 } });
+  output.on("close", resolve);
+  output.on("error", reject);
+  archive.on("error", reject);
+  archive.pipe(output);
+  archive.append("# AI START HERE — Universal principles\n\nRead data/manifest.json for the public edition and hash. Search data/principles.jsonl or content/principles/ for the current problem; read 1–5 complete matching records including conditions, exceptions, disagreements, and related IDs. Resolve source keys with data/sources.json. Cite permanent IDs and edition. Do not ingest the whole corpus by default.\n\nThis bundle contains universal L1 guidance only, not Unreal skills or website source. Human guides: https://adventuresincausality.com/guide/\n", { name: "AI_START_HERE.md" });
+  archive.file(path.join(root, "LICENSE"), { name: "LICENSE" });
+  archive.file(path.join(root, "CONTENT-REVIEW-2026-09-18.md"), { name: "CONTENT-REVIEW-2026-09-18.md" });
+  archive.directory(principlesDir, "content/principles");
+  for (const file of ["principles.json", "principles.jsonl", "sources.json", "manifest.json"]) {
+    archive.file(path.join(publicDataDir, file), { name: "data/" + file });
+  }
   archive.finalize();
 });
 

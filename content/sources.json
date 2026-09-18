@@ -478,5 +478,75 @@
     "group": "Process, People & Business",
     "url": "https://sre.google/sre-book/postmortem-culture/",
     "verification": "verified"
+  },
+  {
+    "key": "S-ldb-blockout",
+    "type": "Living practitioner reference",
+    "tier": "IND",
+    "citation": "The Level Design Book contributors. “Blockout.” The Level Design Book, project founded by Robert Yang. Accessed September 18, 2026.",
+    "notes": "Playable geometry and iterative spatial testing. Checked against the live page; practitioner advice, not independent experimental validation. Original synthesis; no reproduction of text or images.",
+    "group": "Level & World Design",
+    "url": "https://book.leveldesignbook.com/process/blockout",
+    "verification": "verified"
+  },
+  {
+    "key": "S-ldb-layout",
+    "type": "Living practitioner reference",
+    "tier": "IND",
+    "citation": "The Level Design Book contributors. “Layout.” The Level Design Book, project founded by Robert Yang. Accessed September 18, 2026.",
+    "notes": "Planning diagrams communicate a proposal; play establishes whether it works. Checked against the live page; practitioner advice, not independent experimental validation. Original synthesis; no reproduction of text or images.",
+    "group": "Level & World Design",
+    "url": "https://book.leveldesignbook.com/process/layout",
+    "verification": "verified"
+  },
+  {
+    "key": "S-ldb-playtesting",
+    "type": "Living practitioner reference",
+    "tier": "IND",
+    "citation": "The Level Design Book contributors. “Playtesting.” The Level Design Book, project founded by Robert Yang. Accessed September 18, 2026.",
+    "notes": "Different test audiences need different fidelity and briefing. Checked against the live page; practitioner advice, not independent experimental validation. Original synthesis; no reproduction of text or images.",
+    "group": "Level & World Design",
+    "url": "https://book.leveldesignbook.com/process/blockout/playtesting",
+    "verification": "verified"
+  },
+  {
+    "key": "S-ldb-metrics",
+    "type": "Living practitioner reference",
+    "tier": "IND",
+    "citation": "The Level Design Book contributors. “Metrics.” The Level Design Book, project founded by Robert Yang. Accessed September 18, 2026.",
+    "notes": "Controller dimensions, camera perception, and reusable metrics test maps. Checked against the live page; practitioner advice, not independent experimental validation. Original synthesis; no reproduction of text or images.",
+    "group": "Level & World Design",
+    "url": "https://book.leveldesignbook.com/process/blockout/metrics",
+    "verification": "verified"
+  },
+  {
+    "key": "S-ldb-typology",
+    "type": "Living practitioner reference",
+    "tier": "IND",
+    "citation": "The Level Design Book contributors. “Typology.” The Level Design Book, project founded by Robert Yang. Accessed September 18, 2026.",
+    "notes": "Route patterns as a vocabulary, including their limitations. Several examples remain unfinished. Checked against the live page; practitioner advice, not independent experimental validation. Original synthesis; no reproduction of text or images.",
+    "group": "Level & World Design",
+    "url": "https://book.leveldesignbook.com/process/layout/typology",
+    "verification": "verified"
+  },
+  {
+    "key": "S-ldb-flow",
+    "type": "Living practitioner reference",
+    "tier": "IND",
+    "citation": "The Level Design Book contributors. “Flow.” The Level Design Book, project founded by Robert Yang. Accessed September 18, 2026.",
+    "notes": "Movement quality is experience-dependent, not necessarily smooth or fast. Checked against the live page; practitioner advice, not independent experimental validation. Original synthesis; no reproduction of text or images.",
+    "group": "Level & World Design",
+    "url": "https://book.leveldesignbook.com/process/layout/flow",
+    "verification": "verified"
+  },
+  {
+    "key": "S-ldb-circulation",
+    "type": "Living practitioner reference",
+    "tier": "IND",
+    "citation": "The Level Design Book contributors. “Circulation.” The Level Design Book, project founded by Robert Yang. Accessed September 18, 2026.",
+    "notes": "Route hierarchy and encounter opportunities in multiplayer spaces. Checked against the live page; practitioner advice, not independent experimental validation. Original synthesis; no reproduction of text or images.",
+    "group": "Level & World Design",
+    "url": "https://book.leveldesignbook.com/process/layout/flow/circulation",
+    "verification": "verified"
   }
 ]

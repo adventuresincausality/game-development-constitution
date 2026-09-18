@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { siteUrl, sources } from "../lib/content";
+import { pageMetadata } from "../lib/seo";
+import { sources } from "../lib/content";
 
-export const metadata: Metadata = {
-  title: "Source registry",
-  description: "The public source registry for the universal Game Development Constitution principles.",
-  alternates: { canonical: `${siteUrl}/sources/` },
-};
+export const metadata = pageMetadata("Source registry", "The public source registry for the universal Game Development Constitution principles.", "/sources/");
 
 export default function SourcesPage() {
   const groups = [...new Set(sources.map((source) => source.group))];

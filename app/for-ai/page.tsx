@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { assetPath, siteUrl } from "../lib/content";
+import { pageMetadata } from "../lib/seo";
+import { assetPath } from "../lib/content";
 
-export const metadata: Metadata = {
-  title: "For AI collaborators",
-  description: "Machine-readable game-development principles and portable Unreal Engine 5.8 skills with structured JSON, JSONL, Markdown, and local downloads.",
-  alternates: { canonical: `${siteUrl}/for-ai/` },
-};
+export const metadata = pageMetadata("For AI collaborators", "Machine-readable game-development principles and portable Unreal Engine 5.8 skills with structured JSON, JSONL, Markdown, and local downloads.", "/for-ai/");
 
 const samplePrompt = `Use the Game Development Constitution as a decision-support reference.
 

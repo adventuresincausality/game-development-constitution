@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { Principle, PrincipleType } from "../lib/content";
-import { domainCounts, domainInfo, domainOrder } from "../lib/content";
+import { domainInfo, domainOrder } from "../lib/catalog";
 import { PrincipleCard } from "./PrincipleCard";
 
 const ALL = "all";
@@ -14,7 +14,11 @@ type InitialFilters = {
   confidence: string;
 };
 
-const subscribeToLocation = () => () => {};
+const subscribeToLocation = (callback: () => void) => {
+  window.addEventListener("popstate", callback);
+  window.addEventListener("principle-filters", callback);
+  return () => { window.removeEventListener("popstate", callback); window.removeEventListener("principle-filters", callback); };
+};
 const readLocationSearch = () => window.location.search;
 const readServerSearch = () => "";
 
@@ -33,14 +37,19 @@ function parseInitialFilters(search: string): InitialFilters {
 
 export function PrincipleExplorer({ principles }: { principles: Principle[] }) {
   const search = useSyncExternalStore(subscribeToLocation, readLocationSearch, readServerSearch);
-  return <ExplorerState key={search} principles={principles} initial={parseInitialFilters(search)} />;
-}
-
-function ExplorerState({ principles, initial }: { principles: Principle[]; initial: InitialFilters }) {
-  const [query, setQuery] = useState(initial.query);
-  const [domain, setDomain] = useState(initial.domain);
-  const [type, setType] = useState<PrincipleType | typeof ALL>(initial.type);
-  const [confidence, setConfidence] = useState(initial.confidence);
+  const initial = parseInitialFilters(search);
+  const domainCounts = Object.fromEntries(domainOrder.map(d => [d, principles.filter(p => p.domain === d).length]));
+  const { query, domain, type, confidence } = initial;
+  const update = (key: string, value: string) => {
+    const next = new URLSearchParams(window.location.search);
+    if (value && value !== ALL) next.set(key, value); else next.delete(key);
+    window.history.replaceState(null, "", window.location.pathname + (next.size ? "?" + next.toString() : ""));
+    window.dispatchEvent(new Event("principle-filters"));
+  };
+  const setQuery = (value: string) => update("q", value);
+  const setDomain = (value: string) => update("domain", value);
+  const setType = (value: string) => update("type", value);
+  const setConfidence = (value: string) => update("confidence", value);
   const [visible, setVisible] = useState(18);
 
   const filtered = useMemo(() => {
@@ -75,7 +84,6 @@ function ExplorerState({ principles, initial }: { principles: Principle[]; initi
             placeholder="Search a problem, craft, or decision…"
             type="search"
           />
-          <kbd>/</kbd>
         </label>
         <div className="filter-grid">
           <label>

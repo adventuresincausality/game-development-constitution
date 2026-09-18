@@ -1,8 +1,10 @@
+import { StructuredData } from "./components/StructuredData";
 import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { siteUrl } from "./lib/content";
 import "./globals.css";
+import "./field-guide.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
     default: "The Game Development Constitution",
     template: "%s · Game Development Constitution",
   },
-  description: "143 universal game-development principles and 30 practical Unreal Engine 5.8 skills—readable by humans, structured for AI, and open to everyone.",
+  description: "146 universal game-development principles and 30 practical Unreal Engine 5.8 skills—readable by humans, structured for AI, and open to everyone.",
   applicationName: "Game Development Constitution",
   authors: [{ name: "Sontlux Sukhavachana", url: "https://github.com/adventuresincausality" }],
   creator: "Sontlux Sukhavachana",
@@ -49,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
+        <StructuredData data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": siteUrl + "/#website", name: "Game Development Constitution", url: siteUrl + "/", description: "Free game design principles and practical Unreal Engine guides.", inLanguage: "en" }} />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
         <main id="main-content">{children}</main>

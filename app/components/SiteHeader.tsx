@@ -1,14 +1,15 @@
-import { assetPath } from "../lib/content";
+"use client";
+import { usePathname } from "next/navigation";
+import { assetPath } from "../lib/catalog";
 
 const nav = [
-  ["Explore", "/explore"],
-  ["Unreal 5.8", "/unreal"],
-  ["For AI", "/for-ai"],
-  ["Sources", "/sources"],
-  ["About", "/about"],
+  ["Guide", "/guide"],
+  ["Topics", "/topics"],
+  ["Unreal", "/unreal"],
 ] as const;
 
 export function SiteHeader() {
+  const pathname = usePathname();
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -17,9 +18,10 @@ export function SiteHeader() {
           <span className="brand__name">Game Development Constitution</span>
         </a>
         <nav className="site-nav" aria-label="Primary navigation">
-          {nav.map(([label, href]) => <a key={href} href={assetPath(href)}>{label}</a>)}
+          {nav.map(([label, href]) => <a key={href} href={assetPath(href)} aria-current={pathname?.startsWith(href) ? "page" : undefined}>{label}</a>)}
         </nav>
-        <a className="button button--small button--ink header-cta" href={assetPath("/explore")}>Search principles</a>
+        <a className="button button--small button--ink header-cta" href={assetPath("/search")}>Search</a>
+        <nav className="utility-nav" aria-label="Resources"><a href={assetPath("/downloads")}>Downloads</a><a href={assetPath("/for-ai")}>For AI</a></nav>
       </div>
     </header>
   );

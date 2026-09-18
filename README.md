@@ -8,7 +8,7 @@
 
 [Read the public edition](https://adventuresincausality.com/) · [Explore all principles](https://adventuresincausality.com/explore/) · [Open the Unreal 5.8 field manual](https://adventuresincausality.com/unreal/) · [Use it with AI](https://adventuresincausality.com/for-ai/)
 
-The Game Development Constitution turns scattered craft knowledge into 143 bounded, engine-agnostic principles. Each principle explains what to do, why it works, when it applies, when it does not, how it can be implemented, and where credible practitioners disagree.
+The Game Development Constitution turns scattered craft knowledge into 146 bounded, engine-agnostic principles. Each principle explains what to do, why it works, when it applies, when it does not, how it can be implemented, and where credible practitioners disagree.
 
 The universal principles remain engine-agnostic. A separate Unreal Engine 5.8 library provides
 implementation guidance through 30 portable AI skills. The entire public repository intentionally
@@ -16,7 +16,7 @@ excludes private game, project, and studio material.
 
 ## What is inside
 
-- 143 principles across 24 game-development domains
+- 146 principles across 24 game-development domains
 - stable IDs and YAML front matter for durable references
 - explicit type, confidence, scope, exceptions, and disagreement
 - a reviewed source registry with direct links
@@ -26,6 +26,10 @@ excludes private game, project, and studio material.
 - a searchable human Unreal field manual plus JSON, JSONL, and a one-click local AI bundle
 
 ## Read it your way
+
+New in public edition 1.2: [design a playable level](https://adventuresincausality.com/guide/level-blockout/), from route choices to blockout testing. Read the [source-review notes](CONTENT-REVIEW-2026-09-18.md).
+
+For an installation-free current copy of all universal principles, [download the principles ZIP](https://adventuresincausality.com/downloads/game-development-principles.zip). It includes Markdown, JSON/JSONL, sources, a manifest, and an AI entry point. The PDF and Word field guides are earlier condensed introductions, not complete current editions.
 
 For people, the website provides search, filters, cross-links, source records, and a compact field guide.
 

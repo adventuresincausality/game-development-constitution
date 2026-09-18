@@ -1,4 +1,5 @@
-import { assetPath, type Principle } from "../lib/content";
+import type { Principle } from "../lib/content";
+import { assetPath } from "../lib/catalog";
 import { ConfidenceMeter } from "./ConfidenceMeter";
 
 export function PrincipleCard({ principle }: { principle: Principle }) {

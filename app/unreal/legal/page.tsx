@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { assetPath, siteUrl } from "../../lib/content";
+import { pageMetadata } from "../../lib/seo";
+import { assetPath } from "../../lib/content";
 
-export const metadata: Metadata = {
-  title: "Unreal Engine publication and legal boundary",
-  description: "Copyright, trademark, source, attribution, and independence policy for the public Unreal Engine 5.8 skill library.",
-  alternates: { canonical: `${siteUrl}/unreal/legal/` },
-};
+export const metadata = pageMetadata("Unreal Engine publication and legal boundary", "Copyright, trademark, source, attribution, and independence policy for the public Unreal Engine 5.8 skill library.", "/unreal/legal/");
 
 export default function UnrealLegalPage() {
   return (

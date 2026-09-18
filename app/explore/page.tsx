@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
 import { PrincipleExplorer } from "../components/PrincipleExplorer";
-import { principles, siteUrl } from "../lib/content";
+import { principles } from "../lib/content";
 
-export const metadata: Metadata = {
-  title: "Explore principles",
-  description: "Search and filter 143 engine-agnostic game-development principles by domain, type, and confidence.",
-  alternates: { canonical: `${siteUrl}/explore/` },
-};
+export const metadata = pageMetadata("Explore principles", "Search and filter 146 engine-agnostic game-development principles by domain, type, and confidence.", "/explore/");
 
 export default function ExplorePage() {
   return (

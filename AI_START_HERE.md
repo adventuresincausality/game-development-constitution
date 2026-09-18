@@ -1,12 +1,24 @@
 # AI START HERE
 
 This is the entry point for AI systems and AI-assisted workflows using the public Game
-Development Constitution. It contains 143 engine-agnostic principles across 24 domains
+Development Constitution. It contains 146 engine-agnostic principles across 24 domains
 and a separate operational library of 30 Unreal Engine 5.8 skills.
 
 Do not begin by ingesting the README, website HTML, PDF, or entire repository. Use the
 structured corpus and retrieve the smallest set of complete principles that answers the
 current question.
+
+## Local download or Git checkout
+
+The repository includes canonical Markdown under `content/principles/` and source records
+in `content/sources.json`. Generated `public/data/` files may be absent until `npm run
+generate`; do not require a build just to read the corpus. Search Markdown front matter
+(`title`, `domain`, `tags`) for candidate IDs, then read 1–5 complete matching files and
+their conditions/exceptions. Resolve source keys in `content/sources.json`.
+
+For ready-made JSON/JSONL without installing Node, download
+`https://adventuresincausality.com/downloads/game-development-principles.zip`.
+That L1-only bundle has its own entry point and ready-to-read `data/` folder.
 
 ## Fast routing
 

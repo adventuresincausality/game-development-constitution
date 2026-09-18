@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { assetPath, confidenceLabels, siteUrl } from "../lib/content";
+import { pageMetadata } from "../lib/seo";
+import { assetPath, confidenceLabels } from "../lib/content";
 
-export const metadata: Metadata = {
-  title: "About the constitution",
-  description: "How the Game Development Constitution turns scattered craft knowledge into bounded, evidence-tagged principles.",
-  alternates: { canonical: `${siteUrl}/about/` },
-};
+export const metadata = pageMetadata("About the constitution", "How the Game Development Constitution turns scattered craft knowledge into bounded, evidence-tagged principles.", "/about/");
 
 export default function AboutPage() {
   return (

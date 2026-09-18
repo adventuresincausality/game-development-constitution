@@ -1,4 +1,4 @@
-import { confidenceLabels } from "../lib/content";
+import { confidenceLabels } from "../lib/catalog";
 
 export function ConfidenceMeter({ value, compact = false }: { value: number; compact?: boolean }) {
   return (
